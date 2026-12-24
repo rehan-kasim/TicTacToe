@@ -1,68 +1,73 @@
-import { useState } from "react";
-import Board from "./components/Board.jsx";
-import ModeSwitch from "./components/ModeSwitch.jsx";
-import ScoreBoard from "./components/ScoreBoard.jsx";
-import Status from "./components/Status.jsx";
+import Board from "./components/Board";
+import ModeSwitch from "./components/ModeSwitch";
+import Scoreboard from "./components/Scoreboard";
+import Status from "./components/Status";
+import useTicTacToe from "./hooks/useTicTacToe";
+
+const modeOptions = [
+  { value: "cpu", label: "Vs computer" },
+  { value: "pvp", label: "Pass and play" },
+];
+
+const difficultyOptions = [
+  { value: "easy", label: "Easy" },
+  { value: "hard", label: "Unbeatable" },
+];
 
 function App() {
+  const game = useTicTacToe();
+  const vsComputer = game.mode === "cpu";
 
-  const [mode, setMode] = useState("cpu");
-  const [difficulty, setDifficulty] = useState("hard");
-
-  const board = ["X", "O", "X", null, "O", null, "X", null, null];
-  const score = { X: 3, O: 1, D: 2 };
-
-  const modeOptions = [
-    { value: "cpu", label: "Vs computer" },
-    { value: "pvp", label: "Pass and play" },
-  ];
-  
-  const difficultyOptions = [
-    { value: "easy", label: "Easy" },
-    { value: "hard", label: "Unbeatable" },
-  ];
-
-  let labelX = "Player X";
-  let labelO = "Player O";
-  if (mode === "cpu") {
-    labelX = "You (X)"
-    labelO = "Computer (O)";
-  }
-
-  function handleClick() {
-    return;
-  }
+  const labelX = vsComputer ? "You (X)" : "Player X";
+  const labelO = vsComputer ? "Computer (O)" : "Player O";
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-sm flex-col justify-center gap-5 px-5 py-6 md:max-w-xl md:gap-6 md:landscape:grid md:landscape:max-w-5xl md:landscape:grid-cols-2 md:landscape:items-center md:landscape:gap-12 lg:grid lg:max-w-5xl lg:grid-cols-2 lg:items-center lg:gap-12">
+    <main className="mx-auto flex min-h-screen w-full max-w-sm flex-col justify-center gap-5 px-5 py-6 md:max-w-xl md:gap-6 md:landscape:grid md:landscape:max-w-5xl md:landscape:grid-cols-2 md:landscape:items-center md:landscape:gap-12 lg:grid lg:max-w-5xl lg:grid-cols-2 lg:items-center lg:gap-12">
       <div className="contents md:landscape:flex md:landscape:flex-col md:landscape:gap-5 lg:flex lg:flex-col lg:gap-5">
-        <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">Tic Tac Toe</h1>
+        <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">
+          Tic tac toe
+        </h1>
 
-        <ModeSwitch options={modeOptions} selected={mode} onChange={setMode}></ModeSwitch>
+        <ModeSwitch
+          options={modeOptions}
+          selected={game.mode}
+          onChange={game.changeMode}
+        />
 
-        {mode === "cpu" && (
+        {vsComputer && (
           <ModeSwitch
             options={difficultyOptions}
-            selected={difficulty}
-            onChange={setDifficulty}
-          ></ModeSwitch>
+            selected={game.difficulty}
+            onChange={game.changeDifficulty}
+          />
         )}
 
-        <ScoreBoard score={score} labelX={labelX} labelO={labelO}></ScoreBoard>
-        <Status mode={mode} turn="X" isOver={false} winner={null}></Status>
+        <Scoreboard score={game.score} labelX={labelX} labelO={labelO} />
 
-        <button className="order-last rounded-xl bg-(--o) px-4 py-3 text-base font-bold text-white md:text-lg md:landscape:order-0 lg:order-0">New Game</button>
+        <Status
+          mode={game.mode}
+          turn={game.turn}
+          isOver={game.isOver}
+          winner={game.winner}
+        />
+
+        <button
+          onClick={game.newGame}
+          className="order-last rounded-xl bg-(--o) px-4 py-3 text-base font-bold text-white md:text-lg md:landscape:order-none lg:order-none"
+        >
+          New game
+        </button>
       </div>
 
       <Board
-        board={board}
-        winLine={null}
-        lastMove={-1}
-        disabed={false}
-        onCellClick={handleClick}
-      ></Board>
-    </div>
-  )
+        board={game.board}
+        winLine={game.winLine}
+        lastMove={game.lastMove}
+        disabled={game.isOver || game.isCpuTurn}
+        onCellClick={game.play}
+      />
+    </main>
+  );
 }
 
-export default App
+export default App;
