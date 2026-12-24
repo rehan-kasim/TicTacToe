@@ -1,14 +1,11 @@
-import Mark from './components/Mark';
+import Cell from './components/Cell.jsx';
 
 function App() {
   return (
-    <div className="flex gap-8 p-8">
-      <div className="size-40">
-        <Mark player='X' animate={true}></Mark>
-      </div>
-      <div className="size-40">
-        <Mark player='O' animate={true}></Mark>
-      </div>
+    <div className="flex flex-wrap gap-4 p-8">
+      <div className="size-32">
+        <Cell value="X" isFresh={true} disabled={true}></Cell>
+      </div>     
     </div>
   )
 }
