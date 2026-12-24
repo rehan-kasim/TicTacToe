@@ -17,12 +17,17 @@ function Board(props) {
           className="fill-none stroke-(--x) stroke-5 [stroke-linecap:round]"></path>
       </svg>
       
-      <div>
+      <div className="relative grid size-full grid-cols-3 grid-rows-3">
         {board.map(function (value, i) {
           
           let isWin = false;
           if (winLine !== null && winLine.includes(i)) {
             isWin = true;
+          }
+
+          let isDim = false;
+          if (winLine !== null && isWin === false) {
+            isDim = true;
           }
 
           const isFresh = i === lastMove;
