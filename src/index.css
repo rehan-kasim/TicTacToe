@@ -31,16 +31,19 @@ body {
   }
 }
 
-.mark {
-  width: 62%;
-  height: 62%;
-}
+@theme {
+  --animate-draw: draw 0.32s ease-out backwards;
 
-.mark-line {
-  fill: none;
-  stroke-width: 9;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
+  @keyframes draw {
+    from {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+  }
 }
 
 .color-x {
@@ -53,10 +56,4 @@ body {
 
 .draw {
   animation: draw 0.32s ease-out both;
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
 }
