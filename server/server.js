@@ -1,10 +1,10 @@
 const { PeerServer } = require("peer");
 
-const port = procces.env.PORT || 9000;
+const port = process.env.PORT || 9000;
 
 PeerServer({
   port: port,
   path: "/tictactoe",
-})
+});
 
-console.log("Peer JS Server Running At Port " + port);
+console.log("Peer server running on port " + port);
