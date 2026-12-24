@@ -13,11 +13,11 @@ function Mark(props) {
       <svg viewBox="0 0 100 100" className="size-[62%]">
         <path d="M18 18 L82 82"
           pathLength="1"
-          className={lineClass + " color-x"}>
+          className={lineClass + " stroke-(--x)"}>
         </path>
         <path d="M82 18 L18 82"
           pathLength="1"
-          className={lineClass + " color-x"}
+          className={lineClass + " stroke-(--x)"}
           style={{ animationDelay: "0.16s" }}>
         </path>
       </svg>
