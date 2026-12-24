@@ -1,1 +1,43 @@
 @import "tailwindcss";
+
+:root {
+    --x: #17263b;
+    --o: #d9482b;
+}
+
+@media (prefers-color-scheme:dark){
+    :root{
+        --x:  #e6ecf3;
+        --o: #ff7a59;
+    }
+}
+
+.mark {
+  width: 62%;
+  height: 62%;
+}
+
+.mark-line {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+
+.color-x {
+  stroke: var(--x);
+}
+
+.color-o {
+  stroke: var(--o);
+}
+
+.draw {
+  animation: draw 0.32s ease-out both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
