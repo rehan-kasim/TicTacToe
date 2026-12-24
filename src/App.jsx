@@ -53,7 +53,7 @@ function App() {
 
         <button
           onClick={game.newGame}
-          className="order-last rounded-xl bg-(--o) px-4 py-3 text-base font-bold text-white md:text-lg md:landscape:order-none lg:order-none"
+          className="order-last rounded-xl bg-(--o) px-4 py-3 text-base font-bold text-white md:text-lg md:landscape:order-0 lg:order-0"
         >
           New game
         </button>
