@@ -1,4 +1,4 @@
-const { PeerServer } = NodeJS.Require("peer");
+const { PeerServer } = require("peer");
 
 const port = procces.env.PORT || 9000;
 
