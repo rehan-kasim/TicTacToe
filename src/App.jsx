@@ -25,7 +25,7 @@ function App() {
     <main className="mx-auto flex min-h-screen w-full max-w-sm flex-col justify-center gap-5 px-5 py-6 md:max-w-xl md:gap-6 md:landscape:grid md:landscape:max-w-5xl md:landscape:grid-cols-2 md:landscape:items-center md:landscape:gap-12 lg:grid lg:max-w-5xl lg:grid-cols-2 lg:items-center lg:gap-12">
       <div className="contents md:landscape:flex md:landscape:flex-col md:landscape:gap-5 lg:flex lg:flex-col lg:gap-5">
         <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">
-          Tic tac toe
+          Tic Tac Toe
         </h1>
 
         <ModeSwitch
