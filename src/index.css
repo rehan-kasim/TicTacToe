@@ -1,36 +1,5 @@
 @import "tailwindcss";
 
-:root {
-  --paper: #e8eef3;
-  --ink: #17263b;
-  --muted: #5b6b80;
-  --card: #f5f8fb;
-  --x: #17263b;
-  --o: #d9482b;
-}
-
-body {
-  min-height: 100vh;
-  background-color: var(--paper);
-  color: var(--ink);
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #101826;
-    --ink: #e6ecf3;
-    --muted: #92a2b6;
-    --card: #172233;
-    --x: #e6ecf3;
-    --o: #ff7a59;
-  }
-}
-
 @theme {
   --animate-draw: draw 0.32s ease-out backwards;
 
@@ -46,14 +15,33 @@ body {
   }
 }
 
-.color-x {
-  stroke: var(--x);
+:root {
+  --paper: #e8eef3;
+  --ink: #17263b;
+  --muted: #5b6b80;
+  --card: #f5f8fb;
+  --x: #17263b;
+  --o: #d9482b;
 }
 
-.color-o {
-  stroke: var(--o);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101826;
+    --ink: #e6ecf3;
+    --muted: #92a2b6;
+    --card: #172233;
+    --x: #e6ecf3;
+    --o: #ff7a59;
+  }
 }
 
-.draw {
-  animation: draw 0.32s ease-out both;
+body {
+  min-height: 100vh;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
