@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
 :root {
-    --x: #17263b;
-    --o: #d9482b;
+  --paper: #e8eef3;
+  --ink: #17263b;
+  --x: #17263b;
+  --o: #d9482b;
 }
 
-@media (prefers-color-scheme:dark){
-    :root{
-        --x:  #e6ecf3;
-        --o: #ff7a59;
-    }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101826;
+    --ink: #e6ecf3;
+    --x: #e6ecf3;
+    --o: #ff7a59;
+  }
 }
 
 .mark {
