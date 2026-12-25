@@ -89,3 +89,5 @@ function Lobby(props) {
     </div>
   )
 }
+
+export default Lobby;
