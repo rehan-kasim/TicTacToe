@@ -27,7 +27,7 @@ function Status(props) {
         message = "Computer Wins"
       }
     } else {
-      message = "Player" + winner + "Wins !";
+      message = "Player " + winner + " Wins !";
     }
   } else {
     if (mode === "online") {
