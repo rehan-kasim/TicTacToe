@@ -29,7 +29,7 @@ npm install
 ### Executing Program
 The game has two parts: the React and a small peer server. (peer server is only for online mode)
 
-Or Just Open ```url later fom verlcel```
+Or Just Open ```https://tictactoe-wheat-xi.vercel.app/``` online mode works in this
 
 1. Start the frontend (in root):
 ```
