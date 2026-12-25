@@ -5,7 +5,7 @@ function minimax(board, player, depth) {
   const result = winnerOf(board);
 
   if (result !== null) {
-    if (result.player === 0) {
+    if (result.player === "O") {
       return 10 - depth;
     } else {
       return depth - 10;
