@@ -15,7 +15,7 @@ function Cell(props) {
     celClass = celClass + " bg-(--o)/14"
   }
   if (isDim) {
-    celClass = celClass + " [&svg]:opacity-30";
+    celClass = celClass + " [&_svg]:opacity-30";
   }
 
   return (
