@@ -1,12 +1,12 @@
 import { useEffect,useState } from "react";
 import { playMarkSound, playWinSound } from "./lib/sound.js";
-import Board from "./components/Board";
-import ModeSwitch from "./components/ModeSwitch";
-import Scoreboard from "./components/Scoreboard";
-import Status from "./components/Status";
-import useTicTacToe from "./hooks/useTicTacToe";
-import useOnlineGame from "./hooks/useOnlineGame";
-import Lobby from './components/Lobby'
+import Board from "./components/Board.jsx";
+import ModeSwitch from "./components/ModeSwitch.jsx";
+import Scoreboard from "./components/Scoreboard.jsx";
+import Status from "./components/Status.jsx";
+import useTicTacToe from "./hooks/useTicTacToe.js";
+import useOnlineGame from "./hooks/useOnlineGame.js";
+import Lobby from './components/Lobby.jsx'
 
 const modeOptions = [
   { value: "cpu", label: "Vs computer" },
