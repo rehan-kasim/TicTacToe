@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { playMarkSound, playWinSound } from "./lib/sound.js";
 import Board from "./components/Board";
 import ModeSwitch from "./components/ModeSwitch";
 import Scoreboard from "./components/Scoreboard";
@@ -32,6 +34,16 @@ function App() {
     game = online;
   }
 
+  useEffect(() => {
+    if (game.lastMove === -1) return;
+    playMarkSound();
+  }, [game.lastMove]);
+  
+  useEffect(() => {
+    if (game.winLine === null) return;
+    playWinSound();
+  }, [game.winLine]);
+  
   let labelX = "Player X";
   let labelO = "Player O";
 
@@ -107,7 +119,7 @@ function App() {
         <Scoreboard score={game.score} labelX={labelX} labelO={labelO} />
 
         {showStatus && (<Status
-          mode={game.mode}
+          mode={mode}
           turn={game.turn}
           isOver={game.isOver}
           winner={game.winner}
