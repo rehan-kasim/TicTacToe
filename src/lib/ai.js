@@ -70,7 +70,7 @@ function bestMove(board) {
 function randomMove(board) {
   const free = [];
 
-  for (let i; i < 9; i++){
+  for (let i = 0; i < 9; i++){
     if (board[i] === null) {
       free.push(i);
     }
