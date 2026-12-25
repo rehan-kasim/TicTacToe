@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect,useState } from "react";
 import { playMarkSound, playWinSound } from "./lib/sound.js";
 import Board from "./components/Board";
 import ModeSwitch from "./components/ModeSwitch";
@@ -28,12 +28,19 @@ function App() {
   const isOnline = mode === "online";
   const isComputer = mode === "cpu";
 
+  const [theme, setTheme] = useState("light");
+
   let game = local;
 
   if (isOnline) {
     game = online;
   }
 
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+  
+  
   useEffect(() => {
     if (game.lastMove === -1) return;
     playMarkSound();
@@ -79,6 +86,14 @@ function App() {
     local.changeMode(newMode);
   }
 
+  function toggleTheme() {
+    if (theme === "light") {
+      setTheme("dark");
+    } else {
+      setTheme("light");
+    }
+  }
+
   let showStatus = true;
   if (isOnline && online.status !== "connected") {
     showStatus = false;
@@ -87,9 +102,18 @@ function App() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-sm flex-col justify-center gap-5 px-5 py-6 md:max-w-xl md:gap-6 md:landscape:grid md:landscape:max-w-5xl md:landscape:grid-cols-2 md:landscape:items-center md:landscape:gap-12 lg:grid lg:max-w-5xl lg:grid-cols-2 lg:items-center lg:gap-12">
       <div className="contents md:landscape:flex md:landscape:flex-col md:landscape:gap-5 lg:flex lg:flex-col lg:gap-5">
-        <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">
-          Tic Tac Toe
-        </h1>
+
+        <div className="flex items-center justify-between gap-4">
+          <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">
+            Tic Tac Toe
+          </h1>
+  
+          <button onClick={toggleTheme}
+            className="self-end rounded-lg border-2 border-(--ink) px-3 py-1 text-sm font-bold"
+          >
+            {theme === "light" ? "Dark" : "Light"}
+          </button>
+        </div>
 
         <ModeSwitch
           options={modeOptions}

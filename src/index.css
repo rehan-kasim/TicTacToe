@@ -15,24 +15,22 @@
   }
 }
 
-:root {
+:root[data-theme="dark"] {
+  --paper: #101826;
+  --ink: #e6ecf3;
+  --muted: #92a2b6;
+  --card: #172233;
+  --x: #e6ecf3;
+  --o: #ff7a59;
+}
+
+:root[data-theme="light"] {
   --paper: #e8eef3;
   --ink: #17263b;
   --muted: #5b6b80;
   --card: #f5f8fb;
   --x: #17263b;
   --o: #d9482b;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #101826;
-    --ink: #e6ecf3;
-    --muted: #92a2b6;
-    --card: #172233;
-    --x: #e6ecf3;
-    --o: #ff7a59;
-  }
 }
 
 body {
