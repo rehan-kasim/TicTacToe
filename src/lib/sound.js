@@ -6,10 +6,10 @@ function playSound(sound) {
   sound.play();
 }
 
-export function playSlashSound() {
+export function playWinSound() {
   playSound(slashSound);
 }
 
-export function playClickSound() {
+export function playMarkSound() {
   playSound(clickSound);
 }
