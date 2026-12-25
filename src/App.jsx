@@ -2,7 +2,7 @@ import { useEffect,useState } from "react";
 import { playMarkSound, playWinSound } from "./lib/sound.js";
 import Board from "./components/Board.jsx";
 import ModeSwitch from "./components/ModeSwitch.jsx";
-import Scoreboard from "./components/Scoreboard.jsx";
+import Scoreboard from "./components/ScoreBoard.jsx";
 import Status from "./components/Status.jsx";
 import useTicTacToe from "./hooks/useTicTacToe.js";
 import useOnlineGame from "./hooks/useOnlineGame.js";
