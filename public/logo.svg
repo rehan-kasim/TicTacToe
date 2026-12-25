@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120">
+  <g transform="translate(10 10)">
+    <rect width="100" height="100" rx="20" fill="#17263b"/>
+    <path d="M14 14 L42 42 M42 14 L14 42" stroke="#e8eef3" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="70" cy="70" r="16" fill="none" stroke="#ff7a59" stroke-width="7"/>
+  </g>
+  <text x="130" y="72" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="40" fill="#17263b">Tic tac toe</text>
+</svg>
